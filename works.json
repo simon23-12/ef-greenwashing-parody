@@ -1,1 +1,118 @@
-[]
+[
+  {
+    "name": "Alexander",
+    "files": [
+      {
+        "src": "works/alexander/01.jpg",
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  {
+    "name": "Anouk",
+    "files": [
+      {
+        "src": "works/anouk/01.jpg",
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  {
+    "name": "Eleni",
+    "files": [
+      {
+        "src": "works/eleni/01.jpg",
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  {
+    "name": "Evangelia",
+    "files": [
+      {
+        "src": "works/evangelia/01.webp",
+        "type": "image/webp"
+      }
+    ]
+  },
+  {
+    "name": "Jinrun",
+    "files": [
+      {
+        "src": "works/jinrun/01.jpg",
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  {
+    "name": "Lana",
+    "files": [
+      {
+        "src": "works/lana/01.jpg",
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  {
+    "name": "Laura",
+    "files": [
+      {
+        "src": "works/laura/01.jpg",
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  {
+    "name": "Len",
+    "files": [
+      {
+        "src": "works/len/01.jpg",
+        "type": "image/jpeg"
+      },
+      {
+        "src": "works/len/02.jpg",
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  {
+    "name": "Leonard",
+    "files": [
+      {
+        "src": "works/leonard/01.jpg",
+        "type": "image/jpeg"
+      },
+      {
+        "src": "works/leonard/02.jpg",
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  {
+    "name": "Maila",
+    "files": [
+      {
+        "src": "works/maila/01.jpg",
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  {
+    "name": "Matthis",
+    "files": [
+      {
+        "src": "works/matthis/01.jpg",
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  {
+    "name": "Paulina",
+    "files": [
+      {
+        "src": "works/paulina/01.jpg",
+        "type": "image/jpeg"
+      }
+    ]
+  }
+]
