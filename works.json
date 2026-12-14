@@ -76,6 +76,15 @@
     ]
   },
   {
+    "name": "Leon",
+    "files": [
+      {
+        "src": "works/leon/01.jpg",
+        "type": "image/jpeg"
+      }
+    ]
+  },
+  {
     "name": "Leonard",
     "files": [
       {
