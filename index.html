@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Great EF Greenwashing Parody</title>
+  <meta name="description" content="A satirical exhibition of eco-illusions and corporate greenwashing, by the EF.">
+  <link rel="preload" as="image" href="assets/background.webp">
+  <style>
+    :root {
+      --ink: #f4f1e8;
+      --muted: #c9c4b6;
+      --leaf: #6fdc5a;
+      --leaf-deep: #2f7a2a;
+      --panel: rgba(18, 22, 18, 0.72);
+      --card: #f7f5ef;
+      --card-ink: #1d211c;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: #1b1f1a;
+      min-height: 100vh;
+    }
+    /* Fixed background that also works on iPad (no background-attachment: fixed) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: url("assets/background.webp") center top / cover no-repeat;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 55vh, rgba(12,16,12,0.78) 100vh);
+      pointer-events: none;
+    }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap;
+    }
+
+    /* Hero: leaves the exhibition wall visible */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0 1rem 2.5rem;
+    }
+    .enter {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .75rem 1.4rem;
+      border-radius: 999px;
+      background: var(--leaf-deep);
+      color: #fff;
+      font-weight: 600;
+      letter-spacing: .02em;
+      text-decoration: none;
+      box-shadow: 0 0 0 2px rgba(111,220,90,.55), 0 8px 24px rgba(0,0,0,.45);
+    }
+    .enter:hover { background: #3a9133; }
+    .enter:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 1.25rem 4rem;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 18px 18px 0 0;
+      min-height: 60vh;
+    }
+    .intro { text-align: center; max-width: 46rem; margin: 0 auto 2.5rem; }
+    .intro h2 {
+      margin: 0 0 .5rem;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .intro p { margin: 0; color: var(--muted); line-height: 1.55; }
+    .neon {
+      color: var(--leaf);
+      text-shadow: 0 0 8px rgba(111,220,90,.6);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .exhibit {
+      background: var(--card);
+      color: var(--card-ink);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(0,0,0,.4);
+      border-bottom: 10px solid #4c8f3c; /* the "grass plinth" */
+    }
+    .exhibit .media {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #e4e1d7;
+      border: 0;
+      padding: 0;
+      cursor: zoom-in;
+    }
+    .exhibit .media img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .exhibit .pdf {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: .4rem;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #e9e6dc;
+      color: var(--card-ink);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .exhibit .pdf span { font-size: 2.6rem; }
+    .exhibit .more {
+      display: flex; gap: .35rem; padding: .5rem .6rem 0; flex-wrap: wrap;
+    }
+    .exhibit .more button, .exhibit .more a {
+      width: 56px; height: 42px; padding: 0; border: 2px solid transparent;
+      border-radius: 4px; overflow: hidden; background: #e4e1d7; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .75rem; color: var(--card-ink); text-decoration: none; font-weight: 600;
+    }
+    .exhibit .more button[aria-current="true"] { border-color: var(--leaf-deep); }
+    .exhibit .more img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .placard {
+      padding: .8rem 1rem 1rem;
+      font-size: .95rem;
+    }
+    .placard .artist { font-weight: 700; }
+    .placard .count { color: #666; font-size: .85rem; }
+
+    .empty {
+      text-align: center;
+      padding: 3rem 1rem;
+      border: 2px dashed rgba(111,220,90,.45);
+      border-radius: 12px;
+      color: var(--muted);
+    }
+    .empty strong { display: block; color: var(--ink); font-size: 1.2rem; margin-bottom: .3rem; }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem 2rem;
+      color: var(--muted);
+      font-size: .85rem;
+      background: var(--panel);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Lightbox */
+    dialog {
+      border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh;
+    }
+    dialog::backdrop { background: rgba(0,0,0,.88); }
+    dialog img { max-width: 94vw; max-height: 84vh; display: block; margin: 0 auto; border-radius: 4px; }
+    dialog .caption { color: #fff; text-align: center; padding: .7rem; }
+    dialog .close {
+      position: fixed; top: 1rem; right: 1rem;
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 0; background: rgba(255,255,255,.15); color: #fff; font-size: 1.5rem; cursor: pointer;
+    }
+
+    @media (max-width: 700px) {
+      .hero { min-height: 62vh; }
+      body::before { background-size: auto 62vh; background-color: #1b1f1a; }
+    }
+  </style>
+</head>
+<body>
+  <h1 class="sr-only">The Great EF Greenwashing Parody: a satirical exhibition of eco-illusions and corporate greenwashing</h1>
+
+  <header class="hero">
+    <a class="enter" href="#exhibits">Enter the exhibition ↓</a>
+  </header>
+
+  <main id="exhibits">
+    <section class="intro">
+      <h2>The <span class="neon">100% sustainable</span> exhibits</h2>
+      <p>Every piece in this gallery was made by the EF. Each one is a parody of a real greenwashing trick: green labels, offset promises and eco-friendly emissions. Click an exhibit to see it full size.</p>
+    </section>
+    <div id="grid" class="grid" aria-live="polite"></div>
+  </main>
+
+  <footer>Made by the EF</footer>
+
+  <dialog id="lightbox" aria-label="Exhibit, full size">
+    <button class="close" type="button" aria-label="Close">×</button>
+    <img alt="">
+    <div class="caption"></div>
+  </dialog>
+
+  <script>
+    const grid = document.getElementById("grid");
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = lightbox.querySelector("img");
+    const lbCaption = lightbox.querySelector(".caption");
+    lightbox.querySelector(".close").addEventListener("click", () => lightbox.close());
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.close(); });
+
+    const isPdf = (f) => f.type === "application/pdf" || /\.pdf$/i.test(f.src);
+
+    function openLightbox(file, artist) {
+      lbImg.src = file.src;
+      lbImg.alt = `Exhibit by ${artist}`;
+      lbCaption.textContent = artist;
+      lightbox.showModal();
+    }
+
+    function el(tag, props = {}, children = []) {
+      const node = Object.assign(document.createElement(tag), props);
+      for (const c of children) node.append(c);
+      return node;
+    }
+
+    function renderExhibit(work) {
+      const card = el("article", { className: "exhibit" });
+      const stage = el("div");
+      card.append(stage);
+
+      function show(file) {
+        stage.replaceChildren();
+        if (isPdf(file)) {
+          stage.append(el("a", { className: "pdf", href: file.src, target: "_blank", rel: "noopener" },
+            [el("span", { textContent: "📄" }), "Open PDF"]));
+        } else {
+          const btn = el("button", { className: "media", type: "button", ariaLabel: `Show exhibit by ${work.name} full size` },
+            [el("img", { src: file.src, alt: `Exhibit by ${work.name}`, loading: "lazy", decoding: "async" })]);
+          btn.addEventListener("click", () => openLightbox(file, work.name));
+          stage.append(btn);
+        }
+      }
+      show(work.files[0]);
+
+      if (work.files.length > 1) {
+        const more = el("div", { className: "more" });
+        work.files.forEach((file, i) => {
+          if (isPdf(file)) {
+            more.append(el("a", { href: file.src, target: "_blank", rel: "noopener", textContent: "PDF", ariaLabel: `PDF ${i + 1} by ${work.name}` }));
+            return;
+          }
+          const thumb = el("button", { type: "button", ariaLabel: `Picture ${i + 1} by ${work.name}` },
+            [el("img", { src: file.src, alt: "", loading: "lazy" })]);
+          if (i === 0) thumb.setAttribute("aria-current", "true");
+          thumb.addEventListener("click", () => {
+            more.querySelectorAll("button").forEach((b) => b.removeAttribute("aria-current"));
+            thumb.setAttribute("aria-current", "true");
+            show(file);
+          });
+          more.append(thumb);
+        });
+        card.append(more);
+      }
+
+      card.append(el("div", { className: "placard" }, [
+        el("div", { className: "artist", textContent: work.name }),
+        ...(work.files.length > 1 ? [el("div", { className: "count", textContent: `${work.files.length} pieces` })] : []),
+      ]));
+      return card;
+    }
+
+    fetch("works.json", { cache: "no-cache" })
+      .then((r) => r.ok ? r.json() : [])
+      .catch(() => [])
+      .then((works) => {
+        const shown = works.filter((w) => w.files && w.files.length);
+        if (!shown.length) {
+          grid.replaceWith(el("div", { className: "empty" }, [
+            el("strong", { textContent: "The exhibits are still being installed." }),
+            "Come back soon. The paint is still drying (it's eco-friendly, of course).",
+          ]));
+          return;
+        }
+        grid.append(...shown.map(renderExhibit));
+      });
+  </script>
+</body>
+</html>
